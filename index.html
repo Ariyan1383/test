@@ -1,0 +1,301 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maison Café</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap');
+
+:root {
+  --bg: #f5f0e8;
+  --card: #fffaf3;
+  --text: #30251d;
+  --muted: #827568;
+  --accent: #79543b;
+  --border: #e5dbce;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+}
+
+header {
+  padding: 45px 22px 30px;
+  text-align: center;
+}
+
+.brand {
+  font-family: 'Playfair Display', serif;
+  font-size: 40px;
+  letter-spacing: 3px;
+}
+
+.subtitle {
+  font-size: 11px;
+  letter-spacing: 4px;
+  color: var(--muted);
+  margin-top: 10px;
+  text-transform: uppercase;
+}
+
+.hero {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.hero img {
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+.hero-text {
+  text-align: center;
+  margin: 35px 0;
+}
+
+.hero-text h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 36px;
+  font-weight: 400;
+  margin-bottom: 12px;
+}
+
+.hero-text p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.menu {
+  max-width: 850px;
+  margin: auto;
+  padding: 20px;
+}
+
+.menu-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 32px;
+  text-align: center;
+  margin: 20px 0 25px;
+}
+
+.tabs {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  padding: 5px 0 20px;
+  justify-content: center;
+}
+
+.tab {
+  border: 1px solid var(--border);
+  padding: 11px 20px;
+  background: transparent;
+  border-radius: 50px;
+  cursor: pointer;
+  font-family: inherit;
+  color: var(--text);
+  white-space: nowrap;
+  transition: .25s;
+}
+
+.tab.active, .tab:hover {
+  background: var(--accent);
+  color: white;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+
+.item {
+  background: var(--card);
+  border-radius: 8px;
+  overflow: hidden;
+  animation: fade .3s ease;
+}
+
+.item img {
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+}
+
+.item-info {
+  padding: 18px;
+}
+
+.item h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 21px;
+  font-weight: 500;
+  margin: 0 0 8px;
+}
+
+.desc {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.7;
+  min-height: 42px;
+}
+
+.price {
+  font-size: 14px;
+  font-weight: 700;
+  margin-top: 14px;
+  color: var(--accent);
+}
+
+footer {
+  text-align: center;
+  padding: 50px 20px;
+  color: var(--muted);
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+
+@keyframes fade {
+  from {opacity:0; transform:translateY(8px)}
+  to {opacity:1; transform:translateY(0)}
+}
+
+@media(max-width:600px) {
+  .brand {font-size:32px}
+  .hero img {height:230px}
+  .hero-text h1 {font-size:29px}
+  .tabs {justify-content:flex-start}
+  .grid {grid-template-columns:1fr}
+  .item img {height:220px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">MAISON CAFÉ</div>
+  <div class="subtitle">Coffee · Moments · Taste</div>
+</header>
+
+<section class="hero">
+  <img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=1400&q=85" alt="Coffee">
+  <div class="hero-text">
+    <h1>A little moment for yourself.</h1>
+    <p>Explore our menu and find your next favorite.</p>
+  </div>
+</section>
+
+<section class="menu">
+  <div class="menu-title">Our Menu</div>
+
+  <div class="tabs" id="tabs"></div>
+  <div class="grid" id="grid"></div>
+</section>
+
+<footer>
+  MADE WITH LOVE · MAISON CAFÉ
+</footer>
+
+<script>
+const menu = {
+  "Coffee": [
+    {
+      name:"Espresso",
+      desc:"Rich, balanced and freshly extracted.",
+      price:"120",
+      img:"https://images.unsplash.com/photo-1510707577719-3c3b4a1f3a5a?auto=format&fit=crop&w=700&q=80"
+    },
+    {
+      name:"Americano",
+      desc:"Espresso and hot water.",
+      price:"150",
+      img:"https://images.unsplash.com/photo-1551040097-2e6d8b7b2e8e?auto=format&fit=crop&w=700&q=80"
+    },
+    {
+      name:"Cappuccino",
+      desc:"Espresso, steamed milk and silky foam.",
+      price:"180",
+      img:"https://images.unsplash.com/photo-1572442388796-11668a67e53d?auto=format&fit=crop&w=700&q=80"
+    },
+    {
+      name:"Latte",
+      desc:"Espresso with smooth steamed milk.",
+      price:"190",
+      img:"https://images.unsplash.com/photo- latte?auto=format&fit=crop&w=700&q=80"
+    }
+  ],
+  "Shakes": [
+    {
+      name:"Chocolate Shake",
+      desc:"Creamy chocolate milkshake.",
+      price:"250",
+      img:"https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=700&q=80"
+    },
+    {
+      name:"Vanilla Shake",
+      desc:"Classic vanilla milkshake.",
+      price:"240",
+      img:"https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=700&q=80"
+    }
+  ],
+  "Smoothies": [
+    {
+      name:"Strawberry Smoothie",
+      desc:"A refreshing strawberry blend.",
+      price:"260",
+      img:"https://images.unsplash.com/photo-1505252585461-04db1eb84625?auto=format&fit=crop&w=700&q=80"
+    },
+    {
+      name:"Banana Smoothie",
+      desc:"Fresh banana blended smooth.",
+      price:"240",
+      img:"https://images.unsplash.com/photo-1505252585461-04db1eb84625?auto=format&fit=crop&w=700&q=80"
+    }
+  ]
+};
+
+const tabs = document.getElementById("tabs");
+const grid = document.getElementById("grid");
+
+function showCategory(category) {
+  tabs.innerHTML = "";
+  grid.innerHTML = "";
+
+  Object.keys(menu).forEach(key => {
+    const button = document.createElement("button");
+    button.className = "tab" + (key === category ? " active" : "");
+    button.textContent = key;
+    button.onclick = () => showCategory(key);
+    tabs.appendChild(button);
+  });
+
+  menu[category].forEach(drink => {
+    const card = document.createElement("div");
+    card.className = "item";
+    card.innerHTML = `
+      <img src="${drink.img}" alt="${drink.name}">
+      <div class="item-info">
+        <h3>${drink.name}</h3>
+        <div class="desc">${drink.desc}</div>
+        <div class="price">${drink.price}</div>
+      </div>
+    `;
+    grid.appendChild(card);
+  });
+}
+
+showCategory("Coffee");
+</script>
+
+</body>
+</html>
