@@ -4,18 +4,19 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#171613">
 <title>Maison Café</title>
 
 <style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@400;500&family=Vazirmatn:wght@300;400;500;600&display=swap');
 
 :root {
-  --bg: #f5f0e8;
-  --card: #fffaf3;
-  --text: #30251d;
-  --muted: #827568;
-  --accent: #79543b;
-  --border: #e5dbce;
+  --bg: #171613;
+  --surface: #211e19;
+  --text: #f0e9df;
+  --muted: #a59a8b;
+  --accent: #c4a783;
+  --border: rgba(240,233,223,.15);
 }
 
 * {
@@ -27,208 +28,374 @@ body {
   background: var(--bg);
   color: var(--text);
   font-family: 'DM Sans', sans-serif;
+  min-height: 100vh;
 }
 
-header {
-  padding: 45px 22px 30px;
-  text-align: center;
+body.fa {
+  font-family: 'Vazirmatn', sans-serif;
+  direction: rtl;
+}
+
+button, input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 30px 22px;
+  position: relative;
+  overflow: hidden;
+}
+
+.glow {
+  position: absolute;
+  width: 350px;
+  height: 350px;
+  background: radial-gradient(circle, rgba(164,119,72,.13), transparent 70%);
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%,-50%);
+  pointer-events: none;
+}
+
+.topbar {
+  position: absolute;
+  top: 25px;
+  left: 25px;
+  right: 25px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.lang {
+  border: 1px solid var(--border);
+  color: var(--text);
+  background: transparent;
+  padding: 10px 15px;
+  border-radius: 30px;
+  font-size: 13px;
 }
 
 .brand {
+  text-align: center;
+  position: relative;
+}
+
+.logo {
   font-family: 'Playfair Display', serif;
-  font-size: 40px;
+  font-size: clamp(42px, 10vw, 72px);
+  letter-spacing: 6px;
+  font-weight: 400;
+}
+
+body.fa .logo {
   letter-spacing: 3px;
 }
 
-.subtitle {
+.brand-sub {
   font-size: 11px;
-  letter-spacing: 4px;
+  letter-spacing: 6px;
   color: var(--muted);
-  margin-top: 10px;
-  text-transform: uppercase;
+  margin-top: 15px;
 }
 
-.hero {
-  max-width: 900px;
-  margin: 0 auto;
+body.fa .brand-sub {
+  letter-spacing: 3px;
+}
+
+.divider {
+  width: 50px;
+  height: 1px;
+  background: var(--accent);
+  margin: 35px auto;
+}
+
+.intro {
+  text-align: center;
+  max-width: 500px;
+  position: relative;
+}
+
+.intro p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 2;
+}
+
+.main-button {
+  background: var(--accent);
+  color: #171613;
+  border: none;
+  padding: 16px 38px;
+  border-radius: 2px;
+  margin-top: 28px;
+  font-size: 14px;
+  transition: .3s;
+}
+
+.main-button:hover {
+  background: #d7bc9a;
+  transform: translateY(-2px);
+}
+
+.bottom {
+  position: absolute;
+  bottom: 25px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  line-height: 2;
+}
+
+/* MENU OVERLAY */
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  background: rgba(15,14,12,.98);
+  overflow-y: auto;
+  padding: 25px 20px 50px;
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity .3s, visibility .3s;
+}
+
+.overlay.open {
+  visibility: visible;
+  opacity: 1;
+}
+
+.menu-container {
+  max-width: 850px;
+  margin: auto;
+}
+
+.menu-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 20px;
+}
+
+.menu-brand {
+  font-family: 'Playfair Display', serif;
+  letter-spacing: 3px;
+  font-size: 20px;
+}
+
+.close {
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--border);
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  font-size: 22px;
+}
+
+.menu-heading {
+  text-align: center;
+  padding: 40px 0 20px;
+}
+
+.menu-heading h1 {
+  font-family: 'Playfair Display', serif;
+  font-weight: 400;
+  font-size: 38px;
+  margin: 0;
+}
+
+body.fa .menu-heading h1 {
+  font-family: 'Vazirmatn', sans-serif;
+}
+
+.menu-heading p {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.categories {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 30px 0;
+}
+
+.category {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--muted);
+  padding: 12px 20px;
+  border-radius: 30px;
+  transition: .2s;
+}
+
+.category.active {
+  background: var(--accent);
+  color: #171613;
+  border-color: var(--accent);
+}
+
+.products {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.product {
+  background: var(--surface);
+  border: 1px solid rgba(255,255,255,.04);
+  overflow: hidden;
+  animation: appear .3s ease;
+}
+
+.product img {
+  width: 100%;
+  height: 230px;
+  object-fit: cover;
+  display: block;
+}
+
+.product-info {
   padding: 20px;
 }
 
-.hero img {
-  width: 100%;
-  height: 300px;
-  object-fit: cover;
-  border-radius: 6px;
-}
-
-.hero-text {
-  text-align: center;
-  margin: 35px 0;
-}
-
-.hero-text h1 {
+.product-name {
   font-family: 'Playfair Display', serif;
-  font-size: 36px;
+  font-size: 22px;
   font-weight: 400;
+  margin: 0;
+}
+
+body.fa .product-name {
+  font-family: 'Vazirmatn', sans-serif;
+  font-size: 18px;
+}
+
+.product-desc {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.8;
+  margin-top: 10px;
+}
+
+.product-price {
+  color: var(--accent);
+  font-size: 14px;
+  margin-top: 15px;
+}
+
+/* MUSIC SECTION */
+
+.music {
+  max-width: 650px;
+  margin: 65px auto 0;
+  border-top: 1px solid var(--border);
+  padding: 45px 10px 10px;
+  text-align: center;
+}
+
+.music-label {
+  color: var(--accent);
+  letter-spacing: 3px;
+  font-size: 11px;
+  margin-bottom: 18px;
+}
+
+body.fa .music-label {
+  letter-spacing: 1px;
+}
+
+.music h2 {
+  font-family: 'Playfair Display', serif;
+  font-weight: 400;
+  font-size: 30px;
+}
+
+body.fa .music h2 {
+  font-family: 'Vazirmatn', sans-serif;
+  font-size: 24px;
+}
+
+.music p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 2;
+}
+
+.music form {
+  max-width: 450px;
+  margin: 25px auto;
+}
+
+.music input {
+  width: 100%;
+  padding: 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-radius: 2px;
+  outline: none;
   margin-bottom: 12px;
 }
 
-.hero-text p {
-  color: var(--muted);
-  font-size: 14px;
+.music input:focus {
+  border-color: var(--accent);
 }
 
-.menu {
-  max-width: 850px;
-  margin: auto;
-  padding: 20px;
-}
-
-.menu-title {
-  font-family: 'Playfair Display', serif;
-  font-size: 32px;
-  text-align: center;
-  margin: 20px 0 25px;
-}
-
-.tabs {
-  display: flex;
-  gap: 10px;
-  overflow-x: auto;
-  padding: 5px 0 20px;
-  justify-content: center;
-}
-
-.tab {
-  border: 1px solid var(--border);
-  padding: 11px 20px;
-  background: transparent;
-  border-radius: 50px;
-  cursor: pointer;
-  font-family: inherit;
-  color: var(--text);
-  white-space: nowrap;
-  transition: .25s;
-}
-
-.tab.active, .tab:hover {
+.music button {
+  width: 100%;
+  padding: 15px;
   background: var(--accent);
-  color: white;
-}
-
-.grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 18px;
-}
-
-.item {
-  background: var(--card);
-  border-radius: 8px;
-  overflow: hidden;
-  animation: fade .3s ease;
-}
-
-.item img {
-  width: 100%;
-  height: 190px;
-  object-fit: cover;
-}
-
-.item-info {
-  padding: 18px;
-}
-
-.item h3 {
-  font-family: 'Playfair Display', serif;
-  font-size: 21px;
-  font-weight: 500;
-  margin: 0 0 8px;
-}
-
-.desc {
-  font-size: 13px;
-  color: var(--muted);
-  line-height: 1.7;
-  min-height: 42px;
-}
-
-.price {
-  font-size: 14px;
-  font-weight: 700;
-  margin-top: 14px;
-  color: var(--accent);
-}
-
-/* Song request section */
-
-.song-section {
-  max-width: 650px;
-  margin: 60px auto;
-  padding: 45px 25px;
-  background: #30251d;
-  color: #fffaf3;
-  text-align: center;
-  border-radius: 8px;
-}
-
-.song-section h2 {
-  font-family: 'Playfair Display', serif;
-  font-size: 32px;
-  font-weight: 400;
-}
-
-.song-section p {
-  color: #d5c9bd;
-  font-size: 14px;
-  line-height: 1.7;
-}
-
-.song-section input {
-  width: 100%;
-  padding: 15px;
-  margin: 15px 0;
-  border: 1px solid #8b7059;
-  border-radius: 5px;
-  background: #fffaf3;
-  font-size: 15px;
-}
-
-.song-section button {
-  width: 100%;
-  padding: 15px;
-  background: #b99470;
-  color: #241a13;
+  color: #171613;
   border: none;
-  border-radius: 5px;
-  font-size: 15px;
-  cursor: pointer;
+  transition: .2s;
 }
 
-.song-section button:disabled {
-  opacity: 0.6;
-  cursor: wait;
+.music button:hover {
+  background: #d7bc9a;
+}
+
+.music button:disabled {
+  opacity: .6;
 }
 
 #songStatus {
   font-size: 13px;
   margin-top: 15px;
+  line-height: 1.8;
 }
 
-/* Footer */
+/* FOOTER */
 
-footer {
+.menu-footer {
   text-align: center;
-  padding: 50px 20px;
+  margin-top: 50px;
   color: var(--muted);
-  font-size: 12px;
+  font-size: 11px;
+  line-height: 2;
   letter-spacing: 1px;
 }
 
-@keyframes fade {
+/* ANIMATION */
+
+@keyframes appear {
   from {
     opacity: 0;
-    transform: translateY(8px);
+    transform: translateY(10px);
   }
   to {
     opacity: 1;
@@ -237,32 +404,50 @@ footer {
 }
 
 @media(max-width:600px) {
-  .brand {
+  .logo {
+    letter-spacing: 4px;
+  }
+
+  .topbar {
+    top: 18px;
+    left: 18px;
+    right: 18px;
+  }
+
+  .page {
+    padding: 25px;
+  }
+
+  .products {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .product img {
+    height: 250px;
+  }
+
+  .categories {
+    justify-content: flex-start;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 10px;
+  }
+
+  .category {
+    flex-shrink: 0;
+  }
+
+  .menu-heading h1 {
     font-size: 32px;
   }
 
-  .hero img {
-    height: 230px;
+  .overlay {
+    padding: 18px 15px 40px;
   }
 
-  .hero-text h1 {
-    font-size: 29px;
-  }
-
-  .tabs {
-    justify-content: flex-start;
-  }
-
-  .grid {
-    grid-template-columns: 1fr;
-  }
-
-  .item img {
-    height: 220px;
-  }
-
-  .song-section {
-    margin: 40px 20px;
+  .music {
+    margin-top: 50px;
   }
 }
 </style>
@@ -270,178 +455,414 @@ footer {
 
 <body>
 
-<header>
-  <div class="brand">MAISON CAFÉ</div>
-  <div class="subtitle">Coffee · Moments · Taste</div>
-</header>
+<!-- LANDING PAGE -->
 
-<section class="hero">
-  <img
-    src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=1400&q=85"
-    alt="Coffee brewing"
-  >
+<section class="page">
 
-  <div class="hero-text">
-    <h1>A little moment for yourself.</h1>
-    <p>Explore our menu and find your next favorite.</p>
+  <div class="glow"></div>
+
+  <div class="topbar">
+    <button class="lang" id="langButton">EN / FA</button>
+    <div></div>
   </div>
-</section>
 
-<section class="menu">
-  <div class="menu-title">Our Menu</div>
+  <div class="brand">
+    <div class="logo">MAISON</div>
+    <div class="logo">CAFÉ</div>
+    <div class="brand-sub">COFFEE · MOMENTS · TASTE</div>
+  </div>
 
-  <div class="tabs" id="tabs"></div>
-  <div class="grid" id="grid"></div>
-</section>
+  <div class="intro">
+    <div class="divider"></div>
+    <p id="introText">
+      A place for coffee, conversations and little moments.
+    </p>
 
-<section class="song-section">
-  <h2>What's on your playlist?</h2>
-
-  <p>
-    Have a song in mind?
-    We'd love to hear your recommendation.
-  </p>
-
-  <form id="songForm">
-    <input
-      type="text"
-      id="songInput"
-      placeholder="Song name – Artist"
-      maxlength="200"
-      required
-    >
-
-    <button type="submit">
-      Send your suggestion ♫
+    <button class="main-button" id="openMenu">
+      VIEW MENU
     </button>
-  </form>
+  </div>
 
-  <div id="songStatus"></div>
+  <div class="bottom" id="landingFooter">
+    MAISON CAFÉ
+  </div>
+
 </section>
 
-<footer>
-  MADE WITH LOVE · MAISON CAFÉ
-</footer>
+<!-- MENU OVERLAY -->
+
+<div class="overlay" id="menuOverlay">
+
+  <div class="menu-container">
+
+    <div class="menu-top">
+      <div class="menu-brand">MAISON CAFÉ</div>
+      <button class="close" id="closeMenu" aria-label="Close menu">×</button>
+    </div>
+
+    <div class="menu-heading">
+      <h1 id="menuTitle">Our Menu</h1>
+      <p id="menuSubtitle">Made with care, served with love.</p>
+    </div>
+
+    <div class="categories" id="categories"></div>
+
+    <div class="products" id="products"></div>
+
+    <!-- MUSIC REQUEST -->
+
+    <section class="music">
+
+      <div class="music-label">MAISON MUSIC</div>
+
+      <h2 id="musicTitle">What's on your playlist?</h2>
+
+      <p id="musicText">
+        Have a song in mind? We'd love to hear your recommendation.
+      </p>
+
+      <form id="songForm">
+
+        <input
+          type="text"
+          id="songInput"
+          maxlength="200"
+          placeholder="Song name – Artist"
+          required
+        >
+
+        <button type="submit" id="songButton">
+          SEND YOUR SUGGESTION
+        </button>
+
+      </form>
+
+      <div id="songStatus"></div>
+
+    </section>
+
+    <div class="menu-footer" id="menuFooter">
+      MAISON CAFÉ · MADE WITH LOVE
+    </div>
+
+  </div>
+
+</div>
 
 <script>
+
+/* MENU DATA */
+
 const menu = {
-  "Coffee": [
+
+  Coffee: [
     {
-      name: "Espresso",
-      desc: "Rich, balanced and freshly extracted.",
+      en: "Espresso",
+      fa: "اسپرسو",
+      descEn: "Rich, balanced and freshly extracted.",
+      descFa: "اسپرسویی غنی و متعادل.",
       price: "120",
-      img: "https://images.unsplash.com/photo-1510707577719-3c3b4a1f3a5a?auto=format&fit=crop&w=700&q=80"
+      img: "https://images.unsplash.com/photo-1510707577719-3c3b4a1f3a5a?auto=format&fit=crop&w=800&q=85"
     },
     {
-      name: "Americano",
-      desc: "Espresso and hot water.",
+      en: "Americano",
+      fa: "آمریکانو",
+      descEn: "Espresso and hot water.",
+      descFa: "اسپرسو و آب داغ.",
       price: "150",
-      img: "https://images.unsplash.com/photo-1551040097-2e6d8b7b2e8e?auto=format&fit=crop&w=700&q=80"
+      img: "https://images.unsplash.com/photo-1551040097-2e6d8b7b2e8e?auto=format&fit=crop&w=800&q=85"
     },
     {
-      name: "Cappuccino",
-      desc: "Espresso, steamed milk and silky foam.",
+      en: "Cappuccino",
+      fa: "کاپوچینو",
+      descEn: "Espresso, steamed milk and silky foam.",
+      descFa: "اسپرسو، شیر بخار داده شده و فوم.",
       price: "180",
-      img: "https://images.unsplash.com/photo-1572442388796-11668a67e53d?auto=format&fit=crop&w=700&q=80"
+      img: "https://images.unsplash.com/photo-1572442388796-11668a67e53d?auto=format&fit=crop&w=800&q=85"
     },
     {
-      name: "Latte",
-      desc: "Espresso with smooth steamed milk.",
+      en: "Latte",
+      fa: "لاته",
+      descEn: "Espresso with smooth steamed milk.",
+      descFa: "اسپرسو با شیر بخار داده شده.",
       price: "190",
-      img: "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=700&q=80"
+      img: "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=800&q=85"
+    },
+    {
+      en: "Mocha",
+      fa: "موکا",
+      descEn: "Espresso, chocolate and steamed milk.",
+      descFa: "اسپرسو، شکلات و شیر.",
+      price: "210",
+      img: "https://images.unsplash.com/photo-1578374173704-9c3d6c6d9d7c?auto=format&fit=crop&w=800&q=85"
+    },
+    {
+      en: "Caramel Macchiato",
+      fa: "کارامل ماکیاتو",
+      descEn: "Espresso, milk and caramel.",
+      descFa: "اسپرسو، شیر و کارامل.",
+      price: "220",
+      img: "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=800&q=85"
     }
   ],
 
-  "Shakes": [
+  Shakes: [
     {
-      name: "Chocolate Shake",
-      desc: "Creamy chocolate milkshake.",
+      en: "Chocolate Shake",
+      fa: "شیک شکلات",
+      descEn: "A creamy chocolate shake.",
+      descFa: "شیک شکلاتی و خامه‌ای.",
       price: "250",
-      img: "https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=700&q=80"
+      img: "https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=800&q=85"
     },
     {
-      name: "Vanilla Shake",
-      desc: "Classic vanilla milkshake.",
+      en: "Vanilla Shake",
+      fa: "شیک وانیل",
+      descEn: "Classic vanilla shake.",
+      descFa: "شیک وانیلی کلاسیک.",
       price: "240",
-      img: "https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=700&q=80"
+      img: "https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=800&q=85"
+    },
+    {
+      en: "Oreo Shake",
+      fa: "شیک اورئو",
+      descEn: "Vanilla and crushed cookies.",
+      descFa: "وانیل و بیسکویت اورئو.",
+      price: "270",
+      img: "https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=800&q=85"
     }
   ],
 
-  "Smoothies": [
+  Smoothies: [
     {
-      name: "Strawberry Smoothie",
-      desc: "A refreshing strawberry blend.",
+      en: "Strawberry Smoothie",
+      fa: "اسموتی توت فرنگی",
+      descEn: "Fresh strawberry blend.",
+      descFa: "ترکیبی از توت فرنگی.",
       price: "260",
-      img: "https://images.unsplash.com/photo-1505252585461-04db1eb84625?auto=format&fit=crop&w=700&q=80"
+      img: "https://images.unsplash.com/photo-1505252585461-04db1eb84625?auto=format&fit=crop&w=800&q=85"
     },
     {
-      name: "Banana Smoothie",
-      desc: "Fresh banana blended smooth.",
+      en: "Banana Smoothie",
+      fa: "اسموتی موز",
+      descEn: "Banana blended smooth.",
+      descFa: "اسموتی موز تازه.",
       price: "240",
-      img: "https://images.unsplash.com/photo-1505252585461-04db1eb84625?auto=format&fit=crop&w=700&q=80"
+      img: "https://images.unsplash.com/photo-1505252585461-04db1eb84625?auto=format&fit=crop&w=800&q=85"
+    },
+    {
+      en: "Tropical Smoothie",
+      fa: "اسموتی استوایی",
+      descEn: "A refreshing tropical blend.",
+      descFa: "ترکیبی از میوه‌های استوایی.",
+      price: "280",
+      img: "https://images.unsplash.com/photo-1505252585461-04db1eb84625?auto=format&fit=crop&w=800&q=85"
     }
   ]
 };
 
-const tabs = document.getElementById("tabs");
-const grid = document.getElementById("grid");
+/* TRANSLATIONS */
 
-function showCategory(category) {
-  tabs.innerHTML = "";
-  grid.innerHTML = "";
+const translations = {
 
-  Object.keys(menu).forEach(key => {
+  en: {
+    intro: "A place for coffee, conversations and little moments.",
+    open: "VIEW MENU",
+    menu: "Our Menu",
+    subtitle: "Made with care, served with love.",
+    categories: {
+      Coffee: "Coffee",
+      Shakes: "Shakes",
+      Smoothies: "Smoothies"
+    },
+    musicTitle: "What's on your playlist?",
+    musicText: "Have a song in mind? We'd love to hear your recommendation.",
+    placeholder: "Song name – Artist",
+    send: "SEND YOUR SUGGESTION",
+    sending: "SENDING...",
+    success: "Thank you! Your suggestion has been sent.",
+    error: "Something went wrong. Please try again.",
+    footer: "MAISON CAFÉ · MADE WITH LOVE"
+  },
+
+  fa: {
+    intro: "جایی برای قهوه، گفتگو و لحظه‌های کوچک.",
+    open: "مشاهده منو",
+    menu: "منوی ما",
+    subtitle: "با عشق آماده، با عشق سرو می‌شود.",
+    categories: {
+      Coffee: "قهوه",
+      Shakes: "شیک",
+      Smoothies: "اسموتی"
+    },
+    musicTitle: "دوست داری چه آهنگی پخش بشه؟",
+    musicText: "اسم آهنگ یا خواننده موردعلاقه‌ات رو برامون بنویس.",
+    placeholder: "نام آهنگ یا خواننده",
+    send: "ثبت پیشنهاد موسیقی",
+    sending: "در حال ارسال...",
+    success: "ممنون! پیشنهاد موسیقی شما ارسال شد.",
+    error: "مشکلی پیش آمد. لطفاً دوباره تلاش کنید.",
+    footer: "MAISON CAFÉ · با عشق"
+  }
+
+};
+
+let currentLanguage = "en";
+let currentCategory = "Coffee";
+
+/* ELEMENTS */
+
+const openMenu = document.getElementById("openMenu");
+const closeMenu = document.getElementById("closeMenu");
+const overlay = document.getElementById("menuOverlay");
+const categoriesElement = document.getElementById("categories");
+const productsElement = document.getElementById("products");
+const langButton = document.getElementById("langButton");
+
+/* OPEN / CLOSE */
+
+openMenu.addEventListener("click", () => {
+  overlay.classList.add("open");
+  document.body.style.overflow = "hidden";
+});
+
+closeMenu.addEventListener("click", () => {
+  overlay.classList.remove("open");
+  document.body.style.overflow = "";
+});
+
+overlay.addEventListener("click", event => {
+  if (event.target === overlay) {
+    overlay.classList.remove("open");
+    document.body.style.overflow = "";
+  }
+});
+
+/* LANGUAGE */
+
+langButton.addEventListener("click", () => {
+
+  currentLanguage = currentLanguage === "en" ? "fa" : "en";
+
+  document.body.classList.toggle("fa", currentLanguage === "fa");
+
+  document.documentElement.lang = currentLanguage;
+  document.documentElement.dir = currentLanguage === "fa" ? "rtl" : "ltr";
+
+  updateLanguage();
+
+  renderMenu();
+
+});
+
+function updateLanguage() {
+
+  const t = translations[currentLanguage];
+
+  document.getElementById("introText").textContent = t.intro;
+
+  openMenu.textContent = t.open;
+
+  document.getElementById("menuTitle").textContent = t.menu;
+
+  document.getElementById("menuSubtitle").textContent = t.subtitle;
+
+  document.getElementById("musicTitle").textContent = t.musicTitle;
+
+  document.getElementById("musicText").textContent = t.musicText;
+
+  document.getElementById("songInput").placeholder = t.placeholder;
+
+  document.getElementById("songButton").textContent = t.send;
+
+  document.getElementById("menuFooter").textContent = t.footer;
+
+}
+
+/* RENDER MENU */
+
+function renderMenu() {
+
+  const t = translations[currentLanguage];
+
+  categoriesElement.innerHTML = "";
+  productsElement.innerHTML = "";
+
+  Object.keys(menu).forEach(category => {
+
     const button = document.createElement("button");
 
-    button.className = "tab" + (key === category ? " active" : "");
-    button.textContent = key;
-    button.onclick = () => showCategory(key);
+    button.className = "category" +
+      (category === currentCategory ? " active" : "");
 
-    tabs.appendChild(button);
+    button.textContent = t.categories[category];
+
+    button.addEventListener("click", () => {
+
+      currentCategory = category;
+
+      renderMenu();
+
+    });
+
+    categoriesElement.appendChild(button);
+
   });
 
-  menu[category].forEach(drink => {
-    const card = document.createElement("div");
+  menu[currentCategory].forEach(drink => {
 
-    card.className = "item";
+    const card = document.createElement("article");
+
+    card.className = "product";
+
+    const name = currentLanguage === "fa" ? drink.fa : drink.en;
+
+    const description = currentLanguage === "fa"
+      ? drink.descFa
+      : drink.descEn;
 
     card.innerHTML = `
-      <img src="${drink.img}" alt="${drink.name}">
-      <div class="item-info">
-        <h3>${drink.name}</h3>
-        <div class="desc">${drink.desc}</div>
-        <div class="price">${drink.price}</div>
+      <img src="${drink.img}" alt="${name}" loading="lazy">
+      <div class="product-info">
+        <h3 class="product-name">${name}</h3>
+        <div class="product-desc">${description}</div>
+        <div class="product-price">${drink.price}</div>
       </div>
     `;
 
-    grid.appendChild(card);
+    productsElement.appendChild(card);
+
   });
+
 }
 
-showCategory("Coffee");
-
-/* Telegram song requests */
+/* SONG REQUEST */
 
 const songForm = document.getElementById("songForm");
 const songInput = document.getElementById("songInput");
 const songStatus = document.getElementById("songStatus");
+const songButton = document.getElementById("songButton");
 
-songForm.addEventListener("submit", async function(event) {
+songForm.addEventListener("submit", async event => {
+
   event.preventDefault();
 
   const song = songInput.value.trim();
-  const button = songForm.querySelector("button");
+
+  const t = translations[currentLanguage];
 
   if (song.length < 2) {
-    songStatus.textContent = "Please enter a song name.";
     return;
   }
 
-  button.disabled = true;
-  button.textContent = "Sending...";
+  songButton.disabled = true;
+
+  songButton.textContent = t.sending;
+
   songStatus.textContent = "";
 
   try {
+
     const response = await fetch(
       "https://fragrant-salad-ad8d.aryannn11a.workers.dev/",
       {
@@ -456,22 +877,30 @@ songForm.addEventListener("submit", async function(event) {
     const result = await response.json();
 
     if (!response.ok || !result.success) {
-      throw new Error("Sending failed");
+      throw new Error("Request failed");
     }
 
-    songStatus.textContent =
-      "Thank you! Your song suggestion has been sent ♫";
+    songStatus.textContent = t.success;
 
     songInput.value = "";
 
   } catch (error) {
-    songStatus.textContent =
-      "Something went wrong. Please try again.";
+
+    songStatus.textContent = t.error;
+
   }
 
-  button.disabled = false;
-  button.textContent = "Send your suggestion ♫";
+  songButton.disabled = false;
+
+  songButton.textContent = t.send;
+
 });
+
+/* INITIALIZE */
+
+updateLanguage();
+renderMenu();
+
 </script>
 
 </body>
