@@ -6,57 +6,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Maison Café</title>
 
-
-  
 <style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap');
-.song-section {
-  max-width: 650px;
-  margin: 60px auto;
-  padding: 45px 25px;
-  background: #30251d;
-  color: #fffaf3;
-  text-align: center;
-  border-radius: 8px;
-}
 
-.song-section h2 {
-  font-family: 'Playfair Display', serif;
-  font-size: 32px;
-  font-weight: 400;
-}
-
-.song-section p {
-  color: #d5c9bd;
-  font-size: 14px;
-  line-height: 1.7;
-}
-
-.song-section input {
-  width: 100%;
-  padding: 15px;
-  margin: 15px 0;
-  border: 1px solid #8b7059;
-  border-radius: 5px;
-  background: #fffaf3;
-  font-size: 15px;
-}
-
-.song-section button {
-  width: 100%;
-  padding: 15px;
-  background: #b99470;
-  color: #241a13;
-  border: none;
-  border-radius: 5px;
-  font-size: 15px;
-  cursor: pointer;
-}
-
-#songStatus {
-  font-size: 13px;
-  margin-top: 15px;
-}
 :root {
   --bg: #f5f0e8;
   --card: #fffaf3;
@@ -66,7 +18,9 @@
   --border: #e5dbce;
 }
 
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
 
 body {
   margin: 0;
@@ -206,6 +160,63 @@ header {
   color: var(--accent);
 }
 
+/* Song request section */
+
+.song-section {
+  max-width: 650px;
+  margin: 60px auto;
+  padding: 45px 25px;
+  background: #30251d;
+  color: #fffaf3;
+  text-align: center;
+  border-radius: 8px;
+}
+
+.song-section h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 32px;
+  font-weight: 400;
+}
+
+.song-section p {
+  color: #d5c9bd;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.song-section input {
+  width: 100%;
+  padding: 15px;
+  margin: 15px 0;
+  border: 1px solid #8b7059;
+  border-radius: 5px;
+  background: #fffaf3;
+  font-size: 15px;
+}
+
+.song-section button {
+  width: 100%;
+  padding: 15px;
+  background: #b99470;
+  color: #241a13;
+  border: none;
+  border-radius: 5px;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.song-section button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+#songStatus {
+  font-size: 13px;
+  margin-top: 15px;
+}
+
+/* Footer */
+
 footer {
   text-align: center;
   padding: 50px 20px;
@@ -215,20 +226,48 @@ footer {
 }
 
 @keyframes fade {
-  from {opacity:0; transform:translateY(8px)}
-  to {opacity:1; transform:translateY(0)}
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 @media(max-width:600px) {
-  .brand {font-size:32px}
-  .hero img {height:230px}
-  .hero-text h1 {font-size:29px}
-  .tabs {justify-content:flex-start}
-  .grid {grid-template-columns:1fr}
-  .item img {height:220px}
+  .brand {
+    font-size: 32px;
+  }
+
+  .hero img {
+    height: 230px;
+  }
+
+  .hero-text h1 {
+    font-size: 29px;
+  }
+
+  .tabs {
+    justify-content: flex-start;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .item img {
+    height: 220px;
+  }
+
+  .song-section {
+    margin: 40px 20px;
+  }
 }
 </style>
 </head>
+
 <body>
 
 <header>
@@ -237,7 +276,11 @@ footer {
 </header>
 
 <section class="hero">
-  <img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=1400&q=85" alt="Coffee">
+  <img
+    src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=1400&q=85"
+    alt="Coffee brewing"
+  >
+
   <div class="hero-text">
     <h1>A little moment for yourself.</h1>
     <p>Explore our menu and find your next favorite.</p>
@@ -275,7 +318,7 @@ footer {
 
   <div id="songStatus"></div>
 </section>
-  
+
 <footer>
   MADE WITH LOVE · MAISON CAFÉ
 </footer>
@@ -284,56 +327,58 @@ footer {
 const menu = {
   "Coffee": [
     {
-      name:"Espresso",
-      desc:"Rich, balanced and freshly extracted.",
-      price:"120",
-      img:"https://images.unsplash.com/photo-1510707577719-3c3b4a1f3a5a?auto=format&fit=crop&w=700&q=80"
+      name: "Espresso",
+      desc: "Rich, balanced and freshly extracted.",
+      price: "120",
+      img: "https://images.unsplash.com/photo-1510707577719-3c3b4a1f3a5a?auto=format&fit=crop&w=700&q=80"
     },
     {
-      name:"Americano",
-      desc:"Espresso and hot water.",
-      price:"150",
-      img:"https://images.unsplash.com/photo-1551040097-2e6d8b7b2e8e?auto=format&fit=crop&w=700&q=80"
+      name: "Americano",
+      desc: "Espresso and hot water.",
+      price: "150",
+      img: "https://images.unsplash.com/photo-1551040097-2e6d8b7b2e8e?auto=format&fit=crop&w=700&q=80"
     },
     {
-      name:"Cappuccino",
-      desc:"Espresso, steamed milk and silky foam.",
-      price:"180",
-      img:"https://images.unsplash.com/photo-1572442388796-11668a67e53d?auto=format&fit=crop&w=700&q=80"
+      name: "Cappuccino",
+      desc: "Espresso, steamed milk and silky foam.",
+      price: "180",
+      img: "https://images.unsplash.com/photo-1572442388796-11668a67e53d?auto=format&fit=crop&w=700&q=80"
     },
     {
-      name:"Latte",
-      desc:"Espresso with smooth steamed milk.",
-      price:"190",
-      img:"https://images.unsplash.com/photo- latte?auto=format&fit=crop&w=700&q=80"
+      name: "Latte",
+      desc: "Espresso with smooth steamed milk.",
+      price: "190",
+      img: "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=700&q=80"
     }
   ],
+
   "Shakes": [
     {
-      name:"Chocolate Shake",
-      desc:"Creamy chocolate milkshake.",
-      price:"250",
-      img:"https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=700&q=80"
+      name: "Chocolate Shake",
+      desc: "Creamy chocolate milkshake.",
+      price: "250",
+      img: "https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=700&q=80"
     },
     {
-      name:"Vanilla Shake",
-      desc:"Classic vanilla milkshake.",
-      price:"240",
-      img:"https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=700&q=80"
+      name: "Vanilla Shake",
+      desc: "Classic vanilla milkshake.",
+      price: "240",
+      img: "https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=700&q=80"
     }
   ],
+
   "Smoothies": [
     {
-      name:"Strawberry Smoothie",
-      desc:"A refreshing strawberry blend.",
-      price:"260",
-      img:"https://images.unsplash.com/photo-1505252585461-04db1eb84625?auto=format&fit=crop&w=700&q=80"
+      name: "Strawberry Smoothie",
+      desc: "A refreshing strawberry blend.",
+      price: "260",
+      img: "https://images.unsplash.com/photo-1505252585461-04db1eb84625?auto=format&fit=crop&w=700&q=80"
     },
     {
-      name:"Banana Smoothie",
-      desc:"Fresh banana blended smooth.",
-      price:"240",
-      img:"https://images.unsplash.com/photo-1505252585461-04db1eb84625?auto=format&fit=crop&w=700&q=80"
+      name: "Banana Smoothie",
+      desc: "Fresh banana blended smooth.",
+      price: "240",
+      img: "https://images.unsplash.com/photo-1505252585461-04db1eb84625?auto=format&fit=crop&w=700&q=80"
     }
   ]
 };
@@ -347,15 +392,19 @@ function showCategory(category) {
 
   Object.keys(menu).forEach(key => {
     const button = document.createElement("button");
+
     button.className = "tab" + (key === category ? " active" : "");
     button.textContent = key;
     button.onclick = () => showCategory(key);
+
     tabs.appendChild(button);
   });
 
   menu[category].forEach(drink => {
     const card = document.createElement("div");
+
     card.className = "item";
+
     card.innerHTML = `
       <img src="${drink.img}" alt="${drink.name}">
       <div class="item-info">
@@ -364,14 +413,15 @@ function showCategory(category) {
         <div class="price">${drink.price}</div>
       </div>
     `;
+
     grid.appendChild(card);
   });
 }
 
 showCategory("Coffee");
-</script>
 
-<script>
+/* Telegram song requests */
+
 const songForm = document.getElementById("songForm");
 const songInput = document.getElementById("songInput");
 const songStatus = document.getElementById("songStatus");
@@ -423,8 +473,6 @@ songForm.addEventListener("submit", async function(event) {
   button.textContent = "Send your suggestion ♫";
 });
 </script>
-</body>
-</html>
 
 </body>
 </html>
